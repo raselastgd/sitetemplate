@@ -1,0 +1,50 @@
+[
+  {
+    "text": "The developer experience of Pulumi is just sublime. As a prior Terraform user, the grass is substantially greener on this side. I'm so glad I made the switch two years back. Using Terraform for my current use case would be a massive downgrade.",
+    "author": "@justedagain",
+    "href": "https://twitter.com/justedagain/status/1583063827524251649",
+    "img": "https://www.pulumi.com/fingerprinted/images/home/social/justedagain_hu_85fffdd98b3d2e17.73cf4d3d8783721c57b65a01aaf48733ca7adbbd0e02e753e0661e65671ea8cb.webp"
+  },
+  {
+    "text": "Give Pulumi a shot and you will never look back @PulumiCorp",
+    "author": "@hossambarakat_",
+    "href": "https://twitter.com/hossambarakat_/status/1357640859018162176",
+    "img": "https://www.pulumi.com/fingerprinted/images/home/social/hossambarakat_hu_f366db0fb674ed0b.16c11c60b95465b7a5ef82fc7d1449bb711331c9bb4c4b9d153d0cec7957e32f.webp"
+  },
+  {
+    "text": "Deploying cloud resources using @PulumiCorp is just amazing. Why would anybody bother with JSON, YAML or some other DSL?",
+    "author": "@ddoomen",
+    "href": "https://twitter.com/ddoomen/status/1644343201459740673",
+    "img": "https://www.pulumi.com/fingerprinted/images/home/social/ddoomen_hu_652b3f06963bf357.838105c13a861316a47cf39ff46e03a8d28f0108d190148eb4628c0e9d730b4d.webp"
+  },
+  {
+    "text": "There is no way around the fact that devops is complicated but @PulumiCorp is a game changer for me. Blows away CloudForamtion, TerraForm, CDK, etc.",
+    "author": "@BryanMigliorisi",
+    "href": "https://twitter.com/BryanMigliorisi/status/1450123026901651460",
+    "img": "https://www.pulumi.com/fingerprinted/images/home/social/bryanmigliorisi_hu_ebe552fa15f58c87.d3aec7df5ca0218acc3adb7e1b0db431c7a48c52c339a05bc8da7d0947b3ac58.webp"
+  },
+  {
+    "text": "It wouldn't have been possible to build Sparky without @PulumiCorp. Shout out to the team and community for helping us get up and running!",
+    "author": "@SparkyCodes",
+    "href": "https://twitter.com/SparkyCodes/status/1572999315919978502",
+    "img": "https://www.pulumi.com/fingerprinted/images/home/social/sparkycodes_hu_df5a9e67383bdf30.39224e1a263e877584bbf8a73115f1a4d1e9ee1e555957e698b26cc276e7df43.webp"
+  },
+  {
+    "text": "New gig uses @PulumiCorp to manage AWS infra. Initially I was skeptical and was tempted to go back to Terraform, but after using pulumi imports and discovering the ability to write tests easily, I'm a convert. (1/4)",
+    "author": "@krangarajan",
+    "href": "https://twitter.com/krangarajan/status/1564712184717881344",
+    "img": "https://www.pulumi.com/fingerprinted/images/home/social/krangarajan_hu_603600c1d1e9a944.ca8bf41854b92989d8f39c6d388141cc942f878da856e91765d0cb5746ecfa00.webp"
+  },
+  {
+    "text": "I love @PulumiCorp so much because it is like 50% of the reason why we dared to build https://planton.cloud.\nAn equivalent of 50K lines of declarative infra code has been put behind APIs to support the features on the platform with https://www.pulumi.com/docs/using-pulumi/automation-api/",
+    "author": "@swarupdonepudi",
+    "href": "https://twitter.com/swarupdonepudi/status/1644820071167201280",
+    "img": "https://www.pulumi.com/fingerprinted/images/home/social/swarupdonepudi_hu_710b15cf5d7a2018.1bf5fc2d7d6606dc98721471d975ad46020c932e502106ea899b34b05a1b2e58.webp"
+  },
+  {
+    "text": "our team at @devseed is now gravitating toward using https://pulumi.com/docs/iac/comparisons/terraform/ instead of terraform because it's all in python so it is easier to onboard new people to the tool and makes it easier to manage the same infra definition in different test, staging, and deploy envs.",
+    "author": "@rybavery",
+    "href": "https://twitter.com/rybavery/status/1576987704189128704",
+    "img": "https://www.pulumi.com/fingerprinted/images/home/social/rybavery_hu_6cc5ccf6940cd822.bd0d71ec20ed42ccf659e261fbd4013d1beff7e20e4bf8ab8895b8087a4ea868.webp"
+  }
+]

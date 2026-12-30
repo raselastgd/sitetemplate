@@ -1,0 +1,1 @@
+Run python serve.py then open http://127.0.0.1:8000/ . Original client scripts restored on homepage; static fallback at /static.html. HAR contains 48 captured GET responses saved in har-cache. No CSS, fonts, images or video bodies in this HAR. Original assets remain incomplete; browser parity not verified. API responses archived, not a functioning backend.

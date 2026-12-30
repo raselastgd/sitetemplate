@@ -1,0 +1,159 @@
+[
+  {
+    "title": "Resources",
+    "links": [
+      {
+        "text": "Docs",
+        "href": "https://www.pulumi.com/docs/"
+      },
+      {
+        "text": "Registry",
+        "href": "https://www.pulumi.com/registry/"
+      },
+      {
+        "text": "Dev Center",
+        "href": "https://www.pulumi.com/dev/"
+      },
+      {
+        "text": "Events",
+        "href": "https://www.pulumi.com/events/"
+      },
+      {
+        "text": "Whitepapers",
+        "href": "https://www.pulumi.com/whitepapers/"
+      },
+      {
+        "text": "Releases",
+        "href": "https://www.pulumi.com/releases/"
+      },
+      {
+        "text": "Community",
+        "href": "https://www.pulumi.com/community/"
+      }
+    ]
+  },
+  {
+    "title": "Platform",
+    "links": [
+      {
+        "text": "Overview",
+        "href": "https://www.pulumi.com/product/"
+      },
+      {
+        "text": "Infrastructure as code",
+        "href": "https://www.pulumi.com/product/infrastructure-as-code/"
+      },
+      {
+        "text": "Secrets & configuration",
+        "href": "https://www.pulumi.com/product/secrets-management/"
+      },
+      {
+        "text": "Discovery & governance",
+        "href": "https://www.pulumi.com/product/discovery-governance/"
+      },
+      {
+        "text": "AI infrastructure agent",
+        "href": "https://www.pulumi.com/product/neo/"
+      },
+      {
+        "text": "Internal developer platform",
+        "href": "https://www.pulumi.com/product/internal-developer-platforms/"
+      },
+      {
+        "text": "Pricing",
+        "href": "https://www.pulumi.com/pricing/"
+      }
+    ]
+  },
+  {
+    "title": "Pulumi for",
+    "links": [
+      {
+        "text": "AWS",
+        "href": "https://www.pulumi.com/aws/"
+      },
+      {
+        "text": "Microsoft Azure",
+        "href": "https://www.pulumi.com/azure/"
+      },
+      {
+        "text": "Google Cloud Platform",
+        "href": "https://www.pulumi.com/gcp/"
+      },
+      {
+        "text": "Kubernetes",
+        "href": "https://www.pulumi.com/kubernetes/"
+      },
+      {
+        "text": "Infrastructure as code",
+        "href": "https://www.pulumi.com/what-is/what-is-infrastructure-as-code/"
+      },
+      {
+        "text": "AI/ML workloads",
+        "href": "https://www.pulumi.com/solutions/ai/"
+      },
+      {
+        "text": "Teams like yours",
+        "href": "https://www.pulumi.com/customers/"
+      }
+    ]
+  },
+  {
+    "title": "Company",
+    "links": [
+      {
+        "text": "About us",
+        "href": "https://www.pulumi.com/about/"
+      },
+      {
+        "text": "Blog",
+        "href": "https://www.pulumi.com/blog/"
+      },
+      {
+        "text": "Careers",
+        "href": "https://www.pulumi.com/careers/"
+      },
+      {
+        "text": "Newsroom",
+        "href": "https://www.pulumi.com/about/newsroom/"
+      },
+      {
+        "text": "Awards",
+        "href": "https://www.pulumi.com/awards/"
+      },
+      {
+        "text": "Security",
+        "href": "https://www.pulumi.com/security/"
+      },
+      {
+        "text": "Brand",
+        "href": "https://brand.pulumi.com/"
+      }
+    ]
+  },
+  {
+    "title": "Get help",
+    "links": [
+      {
+        "text": "Join our Slack",
+        "href": "https://slack.pulumi.com/"
+      },
+      {
+        "text": "Customer support",
+        "href": "https://www.pulumi.com/support/new/"
+      },
+      {
+        "text": "Professional services",
+        "href": "https://www.pulumi.com/proserv/"
+      },
+      {
+        "text": "Request a demo",
+        "href": "https://www.pulumi.com/request-a-demo/"
+      },
+      {
+        "text": "Contact us",
+        "href": "https://www.pulumi.com/contact/"
+      }
+    ]
+  }
+]

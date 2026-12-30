@@ -1,0 +1,22 @@
+@font-face{font-family:Monaspace;src:url('https://assets.21st.dev/42nd/studio/c9c78577e6df21dc9e1cad4d839fd6f47aaa19d7968e0382af54addbeeb7072b/assets/monaspace-neon-regular.woff2') format('woff2');font-weight:400;font-display:swap}
+@scope (.trusted-company-logos-root) {
+
+*{box-sizing:border-box}
+:scope{margin:0;background:white;color:#1f1b21;font-family:Arial,sans-serif;font-size:16px;line-height:24px;font-feature-settings:'liga' 1,'calt' 1,'cv11' 1;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.trusted-section{padding:48px 32px;max-width:1345px;margin:0 auto}
+.section-header-tag-wrap{margin-bottom:16px;height:24px}
+.section-header-tag-line{font-family:Monaspace,monospace;font-size:14px;line-height:20px;letter-spacing:.7px;text-transform:uppercase;color:#6a6675}
+.section-header-tag-line:hover{text-decoration:underline}
+.customer-grid-clip{overflow:hidden}
+.customer-logo-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));margin-right:-1px;margin-bottom:-1px}
+.customer-logo-grid-cell{display:flex;align-items:center;justify-content:center;min-height:96px;padding:24px 16px;border-right:1px solid #e0dfe2;border-bottom:1px solid #e0dfe2}
+.customer-logo{display:block;height:auto;width:calc(2.9rem * var(--logo-aspect-root) * var(--logo-scale,1));max-height:calc(2.5rem * var(--logo-scale,1));max-width:100%;object-fit:contain;filter:grayscale(1);transition:filter .2s cubic-bezier(.4,0,.2,1)}
+.customer-logo-grid-cell:hover .customer-logo{filter:grayscale(0)}
+@media(max-width:1344px){.trusted-section{max-width:1270px}}
+@media(max-width:1269px){.trusted-section{max-width:1024px}}
+@media(max-width:1023px){.trusted-section{max-width:768px}.customer-logo-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:767px){.trusted-section{max-width:640px;padding:32px 24px}.section-header-tag-line{font-size:12px;letter-spacing:.6px}.section-header-tag-wrap{height:auto;min-height:24px}}
+@media(max-width:639px){.trusted-section{max-width:none}.customer-logo-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+}

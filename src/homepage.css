@@ -1,0 +1,60 @@
+/* Keep the local palette separate from the transforms and visibility
+   controlled by the exported motion components. */
+section > :is(.max-w-8xl, [class~="max-w-[1536px]"]) {
+  max-width: 1480px;
+}
+
+section > .absolute.pointer-events-none[class~="left-1/2"]:is(.top-0, .bottom-0) {
+  display: none;
+}
+
+.brand-gradient-text {
+  color: #0ea5e9;
+  background-image: none;
+}
+
+[class~="bg-[#f7f4ee]"] {
+  background-color: #fafafa;
+}
+
+[class~="text-[#f7f4ee]"] {
+  color: #fafafa;
+}
+
+.card-gradient {
+  background-image: linear-gradient(180deg, #e5f3ff, #f8fafc);
+  border: 1px solid #dbeafe;
+  box-shadow: 0 4px 20px rgb(37 99 235 / 6%);
+}
+
+#stats-section .card-gradient:nth-child(2) {
+  background-image: linear-gradient(180deg, #eef2ff, white);
+  border-color: #c7d2fe;
+}
+
+/* Use the individual translate property so the scroll reveal can finish
+   while the pointer is already over a card. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  :is(#stats-section, #ai-services, #why-us) .card-gradient:hover {
+    translate: 0 -4px;
+    box-shadow: 0 12px 28px rgb(37 99 235 / 12%);
+  }
+}
+
+/* The capture hid these entire sections on phones. They already include
+   single-column cards and touch controls. */
+@media (max-width: 767px) {
+  #ai-services, #how-we-contract, #blog {
+    display: block;
+  }
+
+  html {
+    scroll-padding-bottom: calc(72px + env(safe-area-inset-bottom));
+  }
+}
+
+@media (max-width: 639px) {
+  #stats-section .card-gradient.hidden {
+    display: flex;
+  }
+}

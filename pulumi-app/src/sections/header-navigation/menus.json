@@ -1,0 +1,183 @@
+[
+  {
+    "groups": [
+      {
+        "label": "Core product",
+        "items": [
+          {
+            "title": "Platform overview",
+            "description": "Everything platform engineering teams need to build, secure, and scale cloud infrastructure",
+            "href": "/product/",
+            "icon": "p-cloud-arrow-up-regular"
+          },
+          {
+            "title": "Infrastructure as code",
+            "description": "IaC for any cloud, in any language — Node.js, Python, Go, .NET, Java, and YAML",
+            "href": "/product/infrastructure-as-code/",
+            "icon": "c-pulumi-iac-regular"
+          }
+        ]
+      },
+      {
+        "label": "Key capabilities",
+        "items": [
+          {
+            "title": "AI infrastructure agent",
+            "description": "Meet Neo, our AI-powered infrastructure engineering agent",
+            "href": "/product/neo/",
+            "icon": "c-pulumi-neo-regular"
+          },
+          {
+            "title": "Secrets & configuration",
+            "description": "Environments, secrets, and configuration management",
+            "href": "/product/secrets-management/",
+            "icon": "c-pulumi-secrets-regular"
+          },
+          {
+            "title": "Discovery & governance",
+            "description": "Asset management, compliance remediation, and AI insights over the cloud",
+            "href": "/product/discovery-governance/",
+            "icon": "c-pulumi-insights-regular"
+          },
+          {
+            "title": "Internal developer platform",
+            "description": "The fastest, most secure way to deliver cloud infrastructure",
+            "href": "/product/internal-developer-platforms/",
+            "icon": "c-pulumi-idp-regular"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "groups": [
+      {
+        "items": [
+          {
+            "title": "Get started",
+            "description": "Install Pulumi and deploy your first project in minutes",
+            "href": "/docs/get-started/",
+            "icon": "p-rocket-launch-regular"
+          },
+          {
+            "title": "Documentation",
+            "description": "Complete guides and API references",
+            "href": "/docs/",
+            "icon": "p-book-open-regular"
+          },
+          {
+            "title": "Registry",
+            "description": "Browse hundreds of cloud providers and packages",
+            "href": "/registry/",
+            "icon": "p-package-regular"
+          },
+          {
+            "title": "Dev Center",
+            "description": "Tutorials, templates, examples, and more",
+            "href": "/dev/",
+            "icon": "p-compass-regular"
+          },
+          {
+            "title": "Events and workshops",
+            "description": "Live sessions and workshops",
+            "href": "/events#upcoming",
+            "icon": "p-calendar-blank-regular"
+          },
+          {
+            "title": "Community",
+            "description": "Join 10k+ developers on Slack",
+            "href": "/community/",
+            "icon": "p-users-three-regular"
+          },
+          {
+            "title": "Engineers love Pulumi",
+            "description": "Hear from engineers why they love us",
+            "href": "/testimonials/",
+            "icon": "p-heart-regular"
+          },
+          {
+            "title": "Releases",
+            "description": "Major platform updates from the team",
+            "href": "/releases/",
+            "icon": "p-megaphone-simple-regular"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "groups": [
+      {
+        "items": [
+          {
+            "title": "Enterprise solutions",
+            "description": "Security, compliance, and support for teams",
+            "href": "/enterprise/",
+            "icon": "p-buildings-regular"
+          },
+          {
+            "title": "Customers",
+            "description": "Get a glimpse of who's using Pulumi and hear their stories",
+            "href": "/customers/",
+            "icon": "p-article-regular"
+          },
+          {
+            "title": "Request a demo",
+            "description": "See how Pulumi can help your team",
+            "href": "/request-a-demo/",
+            "icon": "p-chalkboard-teacher-regular"
+          },
+          {
+            "title": "Professional services",
+            "description": "Get expert help with your implementation",
+            "href": "/proserv/",
+            "icon": "p-briefcase-regular"
+          },
+          {
+            "title": "Contact sales",
+            "description": "Talk to our team about your needs",
+            "href": "/contact/",
+            "icon": "p-chat-circle-regular"
+          },
+          {
+            "title": "The agentic infrastructure operating model",
+            "description": "The path to agents operating your infrastructure at scale",
+            "href": "/whitepapers/agentic-infrastructure-operating-model/"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "groups": [
+      {
+        "items": [
+          {
+            "title": "About us",
+            "description": "Our purpose and values",
+            "href": "/about/",
+            "icon": "p-quotes-regular"
+          },
+          {
+            "title": "Careers",
+            "description": "Come work for Pulumi",
+            "href": "/careers/",
+            "icon": "p-briefcase-regular"
+          },
+          {
+            "title": "Newsroom",
+            "description": "Pulumi in the news",
+            "href": "/about/newsroom/",
+            "icon": "p-newspaper-regular"
+          },
+          {
+            "title": "Awards",
+            "description": "Recognition from press and analysts",
+            "href": "/awards/",
+            "icon": "p-trophy-regular"
+          }
+        ]
+      }
+    ]
+  }
+]

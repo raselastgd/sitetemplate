@@ -1,0 +1,51 @@
+[
+  {
+    "title": "Don't just write IaC \u2014\u00a0compose it",
+    "description": "Take full advantage of your preferred language to build reusable components and share them with package managers like npm, PyPI, and NuGet. Get all of the benefits of your IDE, including type checking, code navigation, inline docs, testing, and more.",
+    "link": "Learn more about IaC",
+    "image": "https://assets.21st.dev/42nd/studio/6e30a532675229c3d3bb005260248b1f1e09f2cd2567f798011ceba576cc60c1/iac-card-image.4617d9f00d41299d754501d18c2699986388334c603514ac70ee66fccd1bc960.svg",
+    "alt": "Pulumi infrastructure as code editor",
+    "width": 658,
+    "height": 358,
+    "href": "https://www.pulumi.com/product/infrastructure-as-code/"
+  },
+  {
+    "title": "Meet Neo, your AI platform engineer",
+    "description": "The first AI agent built for infrastructure, Pulumi Neo understands your code and organizational context, respects your policies, and executes complex tasks end-to-end \u2014 with or without a human in the loop. And it works alongside the coding agents you already use.",
+    "link": "Learn more about Neo",
+    "image": "https://assets.21st.dev/42nd/studio/6e30a532675229c3d3bb005260248b1f1e09f2cd2567f798011ceba576cc60c1/neo-card-image.2c48e1740126d586d5f4cb68d8ac941519ccff4b4308c05259ed4ae58a2ea2e3.svg",
+    "alt": "Pulumi ESC secrets management",
+    "width": 659,
+    "height": 224,
+    "href": "https://www.pulumi.com/product/neo/"
+  },
+  {
+    "title": "Centralized configuration & secrets",
+    "description": "A single interface across all of your secrets. Pull in Vault, AWS Secrets Manager, Azure Key Vault, and more, plus support for short-lived creds with OIDC.",
+    "link": "Learn more about Pulumi ESC",
+    "href": "https://www.pulumi.com/product/secrets-management/",
+    "image": "https://assets.21st.dev/42nd/studio/6e30a532675229c3d3bb005260248b1f1e09f2cd2567f798011ceba576cc60c1/esc-card-image.3b0e08616bd8f4a9c47f8a9da95540bb032789f64d19dfa7fa1583fcc9de5c4a.svg",
+    "alt": "Discovery & governance dashboard",
+    "width": 469,
+    "height": 320
+  },
+  {
+    "title": "Discovery & governance",
+    "description": "Use natural language queries to find managed and unmanaged resources \u2014 even across clouds. Enforce policies, track compliance in real-time, and find vulnerabilities before they become incidents.",
+    "link": "Learn more about Discovery & governance",
+    "href": "https://www.pulumi.com/product/discovery-governance/",
+    "image": "https://assets.21st.dev/42nd/studio/6e30a532675229c3d3bb005260248b1f1e09f2cd2567f798011ceba576cc60c1/ig-card-image.7cbfefc69f92faba855c9cbe579e12b7a8fca49e16acdba9323a9ebd7f088e7c.svg",
+    "alt": "Pulumi internal developer platform",
+    "width": 469,
+    "height": 320
+  },
+  {
+    "title": "Self-service infrastructure",
+    "description": "Define golden paths for approved infrastructure with configurable components and customizable templates that enable developers while keeping platform teams in control.",
+    "link": "Learn more about IDP",
+    "href": "https://www.pulumi.com/product/internal-developer-platforms/",
+    "image": "https://assets.21st.dev/42nd/studio/6e30a532675229c3d3bb005260248b1f1e09f2cd2567f798011ceba576cc60c1/idp-card-image.8312e6e89168205618b7463b1ec7956f84b0f291874e025e0d8fa372b5c5b568.svg",
+    "width": 469,
+    "height": 320
+  }
+]

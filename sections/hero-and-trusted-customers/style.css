@@ -67,3 +67,5 @@ nav{filter:none}.nav-main,.nav-actions{box-shadow:0 12px 32px #1a264514}.menu-0 
     border-color: #e5e7eb;
   }
 }
+
+@scope (.hero-and-trusted-customers-root) { .hero { padding-bottom: 16px !important; } }

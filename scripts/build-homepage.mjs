@@ -113,10 +113,22 @@ home = replaceOnce(
   /\(0,i\.useEffect\)\(\(\)=>\{let e=null,t=null,i=\(\)=>f\(!0\),n=window;.*?\},\[\]\),/,
   '',
 )
-const updated = replaceOnce(
+// The custom orbit hero lives outside the exported React header.
+const updated = page.includes('id="oh-widget"') ? page : replaceOnce(
   page,
   /<div class="hero-and-trusted-customers-root">[\s\S]*?<\/div>(?=<!--\$\?-->)/,
   markup,
+)
+
+// Match the static homepage order. Give the custom cards a stable mount
+// point even while the projects component is loading.
+const services = 'o.what_we_do?.isEnabled!==!1&&(0,t.jsx)(ew,{onNavigate:n,sectionData:o.what_we_do})'
+const projects = 'o.projects?.isEnabled!==!1&&(0,t.jsx)(ey,{sectionData:o.projects})'
+const cards = '(0,t.jsx)("agency-bento",{id:"agency-bento-mounted"})'
+const orderedContent = replaceOnce(
+  content,
+  [services, projects].join(','),
+  [cards, projects, services].join(','),
 )
 
 // The exported page hydrates in a separate Suspense boundary. Only then can
@@ -124,7 +136,7 @@ const updated = replaceOnce(
 const mount =
   '(0,s.useEffect)(()=>{if(r){try{localStorage.setItem("probey_homepage_sections"'
 const homeContent = replaceOnce(
-  content,
+  orderedContent,
   mount,
   mount.replace(
     'if(r)',

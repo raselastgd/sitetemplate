@@ -1,0 +1,141 @@
+[
+  {
+    "slug": "email-marketing",
+    "label": "Email Marketing",
+    "icon": "mail",
+    "items": [
+      {
+        "name": "Valid Email Verifier",
+        "path": "/valid-email-verifier",
+        "tagline": "Verify email addresses at scale with multi-layer checks and 99%+ accuracy.",
+        "platform": "Windows",
+        "price": "$50",
+        "icon": "mail-check",
+        "tone": "blue"
+      },
+      {
+        "name": "Email Sorter Ultimate",
+        "path": "/email-sorter-ultimate",
+        "tagline": "Sort, filter, and clean massive email lists in seconds.",
+        "platform": "Windows",
+        "price": "$40",
+        "icon": "mails",
+        "tone": "violet"
+      },
+      {
+        "name": "Extract Any Mail Ultimate",
+        "path": "/extract-any-mail-ultimate",
+        "tagline": "Extract email addresses from files, folders, accounts, and websites.",
+        "platform": "Windows",
+        "price": "$40",
+        "icon": "file-search",
+        "tone": "teal"
+      },
+      {
+        "name": "Rapid Email Sender",
+        "path": "/rapid-email-sender",
+        "tagline": "High-throughput bulk email sending with rotation and reporting.",
+        "platform": "Windows",
+        "price": "$40",
+        "icon": "send",
+        "tone": "orange"
+      }
+    ]
+  },
+  {
+    "slug": "business",
+    "label": "Business Solutions",
+    "icon": "briefcase-business",
+    "items": [
+      {
+        "name": "Swift SMS Sender",
+        "path": "/swift-sms-sender",
+        "tagline": "বাল্ক এসএমএসে অফার, আপডেট আর প্রোমোশান — গ্রাহকের কাছে পৌঁছান এক ক্লিকেই!",
+        "platform": "Windows",
+        "price": "৳0.35",
+        "icon": "messages-square",
+        "tone": "blue",
+        "lang": "bn"
+      },
+      {
+        "name": "Business Management ERP",
+        "path": "/business-management",
+        "tagline": "Best business solutions for companies and industries of various sizes.",
+        "platform": "Windows",
+        "price": "Free",
+        "icon": "chart-column",
+        "tone": "violet"
+      },
+      {
+        "name": "MediManage Pro",
+        "path": "/medical-management",
+        "tagline": "Complete hospital management: appointments, billing, pharmacy, and reports.",
+        "platform": "Web / SaaS",
+        "price": "Contact us",
+        "icon": "hospital",
+        "tone": "teal"
+      },
+      {
+        "name": "Pharmacy Management Software",
+        "path": "/pharmacy-management-software",
+        "tagline": "Stock, expiry alerts, POS billing, and supplier management for pharmacies.",
+        "platform": "Windows · Web / SaaS",
+        "price": "Contact us",
+        "icon": "pill",
+        "tone": "orange"
+      },
+      {
+        "name": "Real Estate Management",
+        "path": "/real-estate-management",
+        "tagline": "Units, tenants, rent collection, and maintenance in one dashboard.",
+        "platform": "Web / SaaS",
+        "price": "Contact us",
+        "icon": "building-2",
+        "tone": "cyan"
+      }
+    ]
+  },
+  {
+    "slug": "education",
+    "label": "Education Solutions",
+    "icon": "graduation-cap",
+    "items": [
+      {
+        "name": "Result Management System",
+        "path": "/result-management-system",
+        "tagline": "Process, publish, and analyze exam results for schools and colleges.",
+        "platform": "Web / SaaS",
+        "price": "Buy now",
+        "icon": "clipboard-check",
+        "tone": "blue"
+      },
+      {
+        "name": "Admission Management",
+        "path": "/admission-management-system",
+        "tagline": "Online applications, merit lists, and enrollment tracking.",
+        "platform": "Web / SaaS",
+        "price": "Contact us",
+        "icon": "user-round-plus",
+        "tone": "violet"
+      },
+      {
+        "name": "Coaching Center Management",
+        "path": "/coaching-center-management",
+        "tagline": "Batches, attendance, fees, and exam performance for coaching centers.",
+        "platform": "Web / SaaS",
+        "price": "Contact us",
+        "icon": "graduation-cap",
+        "tone": "teal"
+      },
+      {
+        "name": "Attendance Management",
+        "path": "/attendance-management-system",
+        "tagline": "Student and staff attendance with instant guardian notifications.",
+        "platform": "Web / SaaS · Android",
+        "price": "Contact us",
+        "icon": "contact-round",
+        "tone": "orange"
+      }
+    ]
+  }
+]

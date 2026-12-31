@@ -16,25 +16,34 @@ if (!page.includes('$RC("B:0","S:0")') || !page.includes('self.__next_f.push([1,
   throw new Error('Incomplete homepage export. Restore the full index.html before building.')
 }
 const output = await build({
-  entryPoints: ['src/homepage.jsx'],
+  entryPoints: {
+    hero: 'src/homepage.jsx',
+    products: 'sections/products/App.jsx',
+  },
   bundle: true,
   format: 'cjs',
   external: ['react'],
-  outfile: 'homepage/hero.js',
+  outdir: 'homepage',
   publicPath: '/homepage',
   loader: { '.woff2': 'file', '.avif': 'file', '.svg': 'file', '.png': 'file' },
   assetNames: '[name]',
   minify: true,
   write: false,
 })
-const client = output.outputFiles.find((file) => file.path.endsWith('/hero.js'))
-const component = `function loadHeader(require, module) {
+// Share the exact same component between the static export and its client chunk.
+function componentBundle(entry, loader) {
+  const client = output.outputFiles.find((file) => file.path.endsWith('/' + entry + '.js'))
+  const source = `function ${loader}(require, module) {
   ${client.text}
   return module.exports.default
 }`
-const Header = runInNewContext(component + '\nloadHeader(require, {})', {
-  require: createRequire(import.meta.url),
-})
+  const Component = runInNewContext(source + '\n' + loader + '(require, {})', {
+    require: createRequire(import.meta.url),
+  })
+  return { source, Component }
+}
+const { source: component, Component: Header } = componentBundle('hero', 'loadHeader')
+const { source: productSource, Component: Products } = componentBundle('products', 'loadProducts')
 // The menu is owned by the original layout. Render the same trigger labels
 // in the static HTML as the layout supplies when React takes over.
 const menuSource = layout.match(/let ej=(\[.*?\]),eS=/)?.[1]
@@ -120,15 +129,26 @@ const updated = page.includes('id="oh-widget"') ? page : replaceOnce(
   markup,
 )
 
-// Match the static homepage order. Give the custom cards a stable mount
-// point even while the projects component is loading.
+// Render the same product catalog in the static HTML and the homepage client.
+const homepage = replaceOnce(
+  updated,
+  /(?<=<\/agency-bento>)<section\b[\s\S]*?<\/section>(?=<section[^>]*id="what-we-do")/,
+  renderToString(React.createElement(Products)),
+)
+const withProducts = replaceOnce(
+  content,
+  'let ey=(0,a.default)(()=>e.A(760145),{loadableGenerated:{modules:[58752]}})',
+  `${productSource}\nlet ey=loadProducts(()=>s,{})`,
+)
+
+// Match the static homepage order.
 const services = 'o.what_we_do?.isEnabled!==!1&&(0,t.jsx)(ew,{onNavigate:n,sectionData:o.what_we_do})'
 const projects = 'o.projects?.isEnabled!==!1&&(0,t.jsx)(ey,{sectionData:o.projects})'
 const cards = '(0,t.jsx)("agency-bento",{id:"agency-bento-mounted"})'
 const orderedContent = replaceOnce(
-  content,
+  withProducts,
   [services, projects].join(','),
-  [cards, projects, services].join(','),
+  [cards, '(0,t.jsx)(ey,{})', services].join(','),
 )
 
 // The exported page hydrates in a separate Suspense boundary. Only then can
@@ -146,8 +166,8 @@ const homeContent = replaceOnce(
 
 await mkdir('homepage', { recursive: true })
 for (const file of output.outputFiles) {
-  if (file !== client) await writeFile(file.path, file.contents)
+  if (!file.path.endsWith('.js')) await writeFile(file.path, file.contents)
 }
 await writeFile(chunks + '/astgd-home-layout.js', home)
 await writeFile(chunks + '/astgd-home-content.js', homeContent)
-await writeFile('index.html', updated)
+await writeFile('index.html', homepage)

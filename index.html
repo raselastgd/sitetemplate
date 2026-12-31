@@ -806,12 +806,12 @@ setTimeout(window.__initDottedHero, 1000);
         <div>
           <p class="abg-rating">CLIENT REVIEW · <span>★</span> 5.0</p>
           <blockquote>
-            “Probey Services delivered our custom web platform and AI workflow ahead of schedule. Communication was clear and the final product exceeded expectations.”
+            “The attendance and fees modules alone save my staff two hours every day. Setup was quick and the team trained everyone patiently.”
           </blockquote>
         </div>
         <figcaption>
-          <strong>Sarah Jenkins</strong>
-          <span>COO, FinLedger</span>
+          <strong>Tanvir H.</strong>
+          <span>Coaching Center Owner</span>
         </figcaption>
       </figure>
 
@@ -849,6 +849,114 @@ setTimeout(window.__initDottedHero, 1000);
   }
   window.addEventListener('load', swapProducts);
   new MutationObserver(swapProducts).observe(document.documentElement, { childList: true, subtree: true });
+})();
+</script>
+<script>
+(function() {
+  function setRealProjectsWidth() {
+    var els = document.querySelectorAll('section p');
+    for (var i = 0; i < els.length; i++) {
+      if (els[i].textContent && els[i].textContent.indexOf('Real projects') !== -1) {
+        var sec = els[i].closest('section');
+        if (sec) {
+          sec.querySelectorAll('img').forEach(function(img) {
+            img.src = '/custom-section-image.jpg';
+            img.removeAttribute('srcset');
+          });
+          var container = sec.querySelector('.max-w-8xl, .max-w-7xl, .max-w-6xl, .container');
+          if (container) {
+            container.style.setProperty('width', 'calc(100% - 32px)', 'important');
+            container.style.setProperty('max-width', '1312px', 'important');
+            container.style.setProperty('margin-inline', 'auto', 'important');
+            container.style.setProperty('padding-left', '0', 'important');
+            container.style.setProperty('padding-right', '0', 'important');
+          }
+        }
+        break;
+      }
+    }
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', setRealProjectsWidth);
+  } else {
+    setRealProjectsWidth();
+  }
+  window.addEventListener('load', setRealProjectsWidth);
+  new MutationObserver(setRealProjectsWidth).observe(document.documentElement, { childList: true, subtree: true });
+})();
+</script>
+<style>
+  section .ap-kicker-unified {
+    display: flex !important;
+    align-items: center !important;
+    gap: 11.2px !important;
+    color: #0057ff !important;
+    font-size: 11px !important;
+    font-weight: 650 !important;
+    letter-spacing: 0.125em !important;
+    text-transform: uppercase !important;
+    margin: 0 0 12px 0 !important;
+  }
+  section .ap-kicker-unified::before {
+    content: "";
+    display: inline-block;
+    width: 24px;
+    height: 2px;
+    background: #0057ff;
+    flex-shrink: 0;
+  }
+  section h2.ap-heading-unified {
+    font-family: "ASTGD Sora", "Sora", sans-serif !important;
+    font-size: 52px !important;
+    line-height: 59px !important;
+    letter-spacing: -2.86px !important;
+    font-weight: 600 !important;
+    color: #0C1B38 !important;
+    white-space: normal !important;
+    max-width: 100% !important;
+    overflow-wrap: break-word !important;
+  }
+  section h2.ap-heading-unified span {
+    font-family: "ASTGD Sora", "Sora", sans-serif !important;
+    color: #0C1B38 !important;
+    -webkit-text-fill-color: #0C1B38 !important;
+    background: none !important;
+    white-space: normal !important;
+  }
+  section p.ap-sub-unified {
+    color: #475569 !important;
+    font-size: 16px !important;
+    line-height: 1.6 !important;
+  }
+  .abg-grid .abg-c2,
+  .abg-grid .abg-c4 {
+    border: none !important;
+    box-shadow: none !important;
+  }
+</style>
+<script>
+(function() {
+  function unifySectionTitles() {
+    document.querySelectorAll('section h2').forEach(function(h2) {
+      if (h2.closest('#products')) return;
+      h2.classList.add('ap-heading-unified');
+      var prev = h2.previousElementSibling;
+      if (prev && prev.tagName === 'P') {
+        prev.classList.add('ap-kicker-unified');
+      }
+      var next = h2.nextElementSibling;
+      if (next && next.tagName === 'P') {
+        next.classList.add('ap-sub-unified');
+      }
+    });
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', unifySectionTitles);
+  } else {
+    unifySectionTitles();
+  }
+  window.addEventListener('load', unifySectionTitles);
+  new MutationObserver(unifySectionTitles).observe(document.documentElement, { childList: true, subtree: true });
 })();
 </script>
 </body></html>

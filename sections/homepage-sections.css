@@ -341,6 +341,13 @@ footer .max-w-8xl.mx-auto {
     gap: clamp(24px, 3vw, 44px);
   }
   .ap-projects .order-2 { padding: 6px 12px 6px 0; }
+  .ap-projects .card-stack-item:nth-child(even) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.24fr);
+  }
+  .ap-projects .card-stack-item:nth-child(even) > .order-2 {
+    order: 0;
+    padding: 6px 0 6px 12px;
+  }
 }
 @media (max-width: 767px) {
   .ap-projects .ap-section-inner > .flex-wrap {

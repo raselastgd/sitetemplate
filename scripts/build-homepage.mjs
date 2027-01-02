@@ -135,8 +135,36 @@ const homepage = replaceOnce(
   /(?<=<\/agency-bento>)<section\b[\s\S]*?<\/section>(?=<section[^>]*id="what-we-do")/,
   renderToString(React.createElement(Products)),
 )
-const withProducts = replaceOnce(
+// Advance one full service card after a reading pause. Reuse the carousel's
+// existing arrow animation, pointer pause, reduced motion and loop boundary.
+const withCarousel = replaceOnce(
   content,
+  'let p=i=>{if(s=requestAnimationFrame(p),!c||h<=0)return;let d=Math.min((i-a)/1e3,.05);a=i,l>=0&&Math.abs(e.scrollLeft-l)>2&&(n.current=e.scrollLeft);let x=n.current;if(o.current||t||(x+=45*d),Math.abs(r.current)>.5){let e=r.current*Math.min(1,6*d);x+=e,r.current-=e}else r.current=0;',
+  `let idle=0;
+  let p=i=>{
+    s=requestAnimationFrame(p);
+    if(!c||h<=0) return;
+    const dt=Math.min((i-a)/1000,0.05);
+    a=i;
+    const manual=l>=0&&Math.abs(e.scrollLeft-l)>2;
+    if(manual) n.current=e.scrollLeft;
+    let x=n.current;
+    const paused=manual||o.current||t||r.current||e.matches(':focus-within');
+    idle=paused?0:idle+dt;
+    if(idle>=5) {
+      const step=h/u.length;
+      r.current=(Math.round(x/step)+1)*step-x;
+      idle=0;
+    }
+    if(r.current) {
+      const advance=Math.abs(r.current)<0.5?r.current:r.current*Math.min(1,9*dt);
+      x+=advance;
+      r.current-=advance;
+    }
+    `,
+)
+const withProducts = replaceOnce(
+  withCarousel,
   'let ey=(0,a.default)(()=>e.A(760145),{loadableGenerated:{modules:[58752]}})',
   `${productSource}\nlet ey=loadProducts(()=>s,{})`,
 )

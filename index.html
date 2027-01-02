@@ -27,38 +27,9 @@ document.addEventListener("click", function(e) {
     max-width: 1520px !important;
   }
 }
-</style><script>
-(function() {
-  var targets = ["ai that ships", "step-by-step process"];
-  var newSrc = "/custom-section-image.jpg";
-  function replaceSectionImages() {
-    var sections = document.querySelectorAll("section");
-    sections.forEach(function(sec) {
-      var txt = (sec.textContent || "").toLowerCase();
-      var match = targets.some(function(t) { return txt.indexOf(t) !== -1; });
-      if (!match) return;
-      sec.querySelectorAll("img").forEach(function(img) {
-        if (img.getAttribute("src") !== newSrc) {
-          img.setAttribute("src", newSrc);
-          img.removeAttribute("srcset");
-        }
-      });
-    });
-    var heroEl = document.querySelector(".hero-and-trusted-customers-root");
-    var fwEl = document.querySelector(".framework-quick-starts-root");
-    if (heroEl && fwEl && heroEl.nextElementSibling !== fwEl) {
-      heroEl.insertAdjacentElement("afterend", fwEl);
-    }
-  }
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", replaceSectionImages);
-  } else {
-    replaceSectionImages();
-  }
-  var obs = new MutationObserver(replaceSectionImages);
-  obs.observe(document.documentElement, { childList: true, subtree: true });
-})();
-</script><link rel="stylesheet" href="/sections/hero-and-trusted-customers/style.css"/><script>
+</style>
+<link rel="stylesheet" href="/sections/homepage-sections.css"/>
+<link rel="stylesheet" href="/sections/hero-and-trusted-customers/style.css"/><script>
 (function() {
   var heroNode = null;
   var fwNode = null;
@@ -83,18 +54,6 @@ document.addEventListener("click", function(e) {
       if ((el.textContent || "").trim() === "probey AI" || (el.getAttribute("aria-label") || "").toLowerCase().indexOf("probey ai") !== -1) {
         var fixed = el.closest(".fixed") || el;
         fixed.style.display = "none";
-      }
-    });
-    var altIdx = 0;
-    var started = false;
-    document.querySelectorAll("section").forEach(function(sec) {
-      if (sec.closest(".hero-and-trusted-customers-root")) return;
-      var txt = (sec.textContent || "").toLowerCase();
-      if (sec.style.display === "none") return;
-      if (txt.indexOf("step-by-step process") !== -1) started = true;
-      if (started) {
-        sec.style.backgroundColor = (altIdx % 2 === 0) ? "#ffffff" : "#fbf8f3";
-        altIdx++;
       }
     });
     document.querySelectorAll("section").forEach(function(sec) {
@@ -839,6 +798,7 @@ setTimeout(window.__initDottedHero, 1000);
       if (sec) {
         sec.setAttribute('data-real-projects-inserted', 'true');
         prod.insertAdjacentElement('afterend', sec);
+        sec.dispatchEvent(new CustomEvent('astgd:projects-mounted', { bubbles: true }));
       }
     }
   }
@@ -853,121 +813,51 @@ setTimeout(window.__initDottedHero, 1000);
 </script>
 <script>
 (function() {
-  function setRealProjectsWidth() {
-    var els = document.querySelectorAll('section p');
-    for (var i = 0; i < els.length; i++) {
-      if (els[i].textContent && els[i].textContent.indexOf('Real projects') !== -1) {
-        var sec = els[i].closest('section');
-        if (sec) {
-          sec.querySelectorAll('img').forEach(function(img) {
-            img.src = '/custom-section-image.jpg';
-            img.removeAttribute('srcset');
-          });
-          var container = sec.querySelector('.max-w-8xl, .max-w-7xl, .max-w-6xl, .container');
-          if (container) {
-            container.style.setProperty('width', 'calc(100% - 32px)', 'important');
-            container.style.setProperty('max-width', '1312px', 'important');
-            container.style.setProperty('margin-inline', 'auto', 'important');
-            container.style.setProperty('padding-left', '0', 'important');
-            container.style.setProperty('padding-right', '0', 'important');
-          }
-        }
-        break;
-      }
-    }
-  }
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', setRealProjectsWidth);
-  } else {
-    setRealProjectsWidth();
-  }
-  window.addEventListener('load', setRealProjectsWidth);
-  new MutationObserver(setRealProjectsWidth).observe(document.documentElement, { childList: true, subtree: true });
-})();
-</script>
-<style>
-  section .ap-kicker-unified {
-    display: flex !important;
-    align-items: center !important;
-    gap: 11.2px !important;
-    color: #0057ff !important;
-    font-size: 11px !important;
-    font-weight: 650 !important;
-    letter-spacing: 0.125em !important;
-    text-transform: uppercase !important;
-    margin: 0 0 12px 0 !important;
-  }
-  section .ap-kicker-unified::before {
-    content: "";
-    display: inline-block;
-    width: 24px;
-    height: 2px;
-    background: #0057ff;
-    flex-shrink: 0;
-  }
-  section h2.ap-heading-unified {
-    font-family: "ASTGD Sora", "Sora", sans-serif !important;
-    font-size: 52px !important;
-    line-height: 59px !important;
-    letter-spacing: -2.86px !important;
-    font-weight: 600 !important;
-    color: #0C1B38 !important;
-    white-space: normal !important;
-    max-width: 100% !important;
-    overflow-wrap: break-word !important;
-  }
-  section h2.ap-heading-unified span {
-    font-family: "ASTGD Sora", "Sora", sans-serif !important;
-    color: #0C1B38 !important;
-    -webkit-text-fill-color: #0C1B38 !important;
-    background: none !important;
-    white-space: normal !important;
-  }
-  section p.ap-sub-unified {
-    color: #475569 !important;
-    font-size: 16px !important;
-    line-height: 1.6 !important;
-  }
-  .abg-grid .abg-c2,
-  .abg-grid .abg-c4 {
-    border: none !important;
-    box-shadow: none !important;
-  }
-</style>
-<script>
-(function() {
-  function unifySectionTitles() {
-    document.querySelectorAll('section h2').forEach(function(h2) {
-      if (h2.closest('#products')) return;
-      h2.classList.add('ap-heading-unified');
-      var prev = h2.previousElementSibling;
-      if (prev && prev.tagName === 'P') {
-        prev.classList.add('ap-kicker-unified');
-      }
-      var next = h2.nextElementSibling;
-      if (next && next.tagName === 'P') {
-        next.classList.add('ap-sub-unified');
+  // The export and the hydrated page supply different section nodes.
+  // Mark just the lower homepage so the header, hero and products stay independent.
+  function prepareSection(sec) {
+    if (sec.matches('.ap-section')) return;
+    if (sec.querySelector('.card-stack-item')) sec.classList.add('ap-projects');
+    else if (sec.querySelector('button[aria-label$=" industries"]')) sec.classList.add('ap-industries');
+    else if (!sec.matches('#what-we-do, #ai-services, #process, #technologies, #reviews, #contact, #faq')) return;
+
+    sec.classList.add('ap-section');
+    const inner = sec.querySelector(':scope > .mx-auto');
+    if (inner) inner.classList.add('ap-section-inner');
+    sec.querySelectorAll('h2').forEach(heading => {
+      const previous = heading.previousElementSibling;
+      const kicker = previous?.matches('p') ? previous : previous?.querySelector('p');
+      kicker?.classList.add('ap-eyebrow');
+      if (sec.id === 'technologies' && heading.firstElementChild?.textContent.endsWith('Speed & Reliability')) {
+        heading.lastElementChild.hidden = true;
       }
     });
   }
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', unifySectionTitles);
-  } else {
-    unifySectionTitles();
-  }
-  window.addEventListener('load', unifySectionTitles);
-  new MutationObserver(unifySectionTitles).observe(document.documentElement, { childList: true, subtree: true });
-})();
-</script>
-<style>
-  section:has(.sticky) {
-    overflow-x: clip !important;
-    overflow-y: visible !important;
-  }
-</style>
-<script>
-(function() {
+
+  document.querySelectorAll('section').forEach(prepareSection);
+  new MutationObserver(records => {
+    for (const { addedNodes } of records) {
+      for (const node of addedNodes) {
+        if (node.nodeType !== 1) continue;
+        if (node.matches('section')) prepareSection(node);
+        node.querySelectorAll('section').forEach(prepareSection);
+      }
+    }
+  }).observe(document.body, { childList: true, subtree: true });
+
+  const projectImages = {
+    'Kove Minds': '1797952369937-02_kove_minds-1797952369740-193176200.webp',
+    AGEasy: '1797952462075-07_ageasy-1797952461897-715364573.webp',
+    Gabit: '1797952426375-05_gabit-1797952426166-350018401.webp',
+    Portea: '1797952349518-01_portea-1797952349422-608223314.webp'
+  };
+
   function updateServicesContent(sec) {
+    sec.querySelectorAll('.card-stack-item img').forEach(function(img) {
+      const file = projectImages[img.alt];
+      img.src = file ? '/my-squeako-pull-zone.b-cdn.net/probesoft/projects/' + file : '/custom-section-image.jpg';
+      img.removeAttribute('srcset');
+    });
     var firstH3 = sec.querySelector('h3');
     if (firstH3 && firstH3.textContent === 'Custom Software Development') return;
 
@@ -983,12 +873,12 @@ setTimeout(window.__initDottedHero, 1000);
         spans[1].textContent = 'Engineered To Perform.';
       }
     }
-    var topCta = sec.querySelector('a[href="/work"]');
-    if (topCta) {
-      topCta.href = 'https://www.astgd.com/services';
-      var ctaText = topCta.childNodes[0];
-      if (ctaText && ctaText.nodeType === 3) ctaText.textContent = 'EXPLORE ALL SERVICES ';
-    }
+    sec.querySelectorAll('a[href="/work"]').forEach(function(link) {
+      link.href = 'https://www.astgd.com/services';
+    });
+
+    // Keep the existing case studies and their individual links when present.
+    if (sec.querySelector('.card-stack-item a[href^="/work/"]')) return;
 
     var services = [
       {
@@ -1028,8 +918,7 @@ setTimeout(window.__initDottedHero, 1000);
       }
     ];
 
-    updateServicesContent(sec);
-    var cards = Array.prototype.slice.call(sec.querySelectorAll('.sticky'));
+    var cards = Array.from(sec.querySelectorAll('.card-stack-item'));
     if (cards.length === 4) {
       var clone = cards[3].cloneNode(true);
       cards[3].parentNode.appendChild(clone);
@@ -1063,52 +952,67 @@ setTimeout(window.__initDottedHero, 1000);
     });
   }
 
-  function initStickyCardsScroll() {
-    var sec = document.querySelector('section:has(.sticky)');
-    if (!sec) return;
-    updateServicesContent(sec);
-    if (sec.dataset.stickyScrollInit === '1') return;
-    var cards = Array.prototype.slice.call(sec.querySelectorAll('.sticky'));
-    if (!cards.length) return;
-    sec.dataset.stickyScrollInit = '1';
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  let section, stack, cards, frame;
 
-    var ticking = false;
-    function update() {
-      ticking = false;
-      var vh = window.innerHeight || 900;
-      cards.forEach(function(card, idx) {
-        var next = cards[idx + 1];
-        if (!next) {
-          card.style.transform = 'scale(1) translateZ(0)';
-          card.style.opacity = '1';
-          return;
-        }
-        var nextRect = next.getBoundingClientRect();
-        var overlap = Math.max(0, Math.min(1, (vh * 0.65 - nextRect.top) / (vh * 0.45)));
-        var scale = 1 - overlap * 0.06;
-        var opacity = 1 - overlap * 0.35;
-        card.style.transform = 'scale(' + scale.toFixed(4) + ') translateZ(0)';
-        card.style.opacity = opacity.toFixed(4);
-      });
-    }
-    function onScroll() {
-      if (!ticking) {
-        ticking = true;
-        requestAnimationFrame(update);
-      }
-    }
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll, { passive: true });
-    update();
+  function progress(position, start, end) {
+    return Math.max(0, Math.min(1, (start - position) / (start - end)));
   }
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initStickyCardsScroll);
-  } else {
-    initStickyCardsScroll();
+
+  function renderCards() {
+    frame = null;
+    if (!section?.isConnected) return;
+
+    const viewport = window.innerHeight;
+    const bounds = section.getBoundingClientRect();
+    if (bounds.top > viewport || bounds.bottom < 0) return;
+
+    // Measure the untransformed layout so a card's own motion never feeds
+    // back into its scroll progress. Positions are fractions of the viewport.
+    const stackTop = stack.getBoundingClientRect().top;
+    const tops = cards.map(card => (stackTop + card.offsetTop) / viewport);
+    const animate = !reducedMotion.matches;
+    const useBlur = window.innerWidth >= 1024;
+    cards.forEach((card, index) => {
+      const entering = animate ? 1 - progress(tops[index], 0.92, 0.50) : 0;
+      const nextTop = tops[index + 1];
+      const leaving = !animate ? 0 : nextTop === undefined
+        ? progress(bounds.bottom / viewport, 0.90, 0.30)
+        : progress(nextTop, 0.70, 0.18);
+
+      const scale = 1 - 0.07 * entering - 0.10 * leaving;
+      const shift = 40 * (entering - leaving);
+      const blur = useBlur ? 0.75 * entering + 2 * leaving : 0;
+      card.style.transformOrigin = leaving ? 'center top' : 'center';
+      card.style.transform = `translate3d(0, ${shift}px, 0) scale(${scale})`;
+      card.style.opacity = (1 - 0.75 * entering) * (1 - leaving);
+      card.style.filter = blur ? `blur(${blur}px)` : 'none';
+    });
   }
-  window.addEventListener('load', initStickyCardsScroll);
-  setTimeout(initStickyCardsScroll, 400);
-  setTimeout(initStickyCardsScroll, 1200);
+
+  function scheduleRender() {
+    if (!frame) frame = requestAnimationFrame(renderCards);
+  }
+
+  const resizeObserver = new ResizeObserver(scheduleRender);
+  function initServiceCards(sec) {
+    if (!sec || sec === section) return;
+    updateServicesContent(sec);
+    section = sec;
+    cards = Array.from(sec.querySelectorAll('.card-stack-item'));
+    stack = cards[0].parentElement;
+    resizeObserver.disconnect();
+    resizeObserver.observe(section);
+    scheduleRender();
+  }
+
+  // Hydration replaces the static export with the section after Products.
+  document.addEventListener('astgd:projects-mounted', event => initServiceCards(event.target));
+  initServiceCards(document.querySelector('.card-stack-item')?.closest('section'));
+  window.addEventListener('scroll', scheduleRender, { passive: true });
+  window.addEventListener('resize', scheduleRender);
+  window.addEventListener('load', scheduleRender);
+  reducedMotion.addEventListener('change', scheduleRender);
 })();
 </script>
 </body></html>

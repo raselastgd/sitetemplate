@@ -19,13 +19,18 @@ const output = await build({
   entryPoints: {
     hero: 'src/homepage.jsx',
     products: 'sections/products/App.jsx',
+    'customer-proof-grid': 'src/sections/customer-proof-grid/main.jsx',
+    'last-word': 'src/sections/last-word.jsx',
   },
   bundle: true,
   format: 'cjs',
   external: ['react'],
   outdir: 'homepage',
   publicPath: '/homepage',
-  loader: { '.woff2': 'file', '.avif': 'file', '.svg': 'file', '.png': 'file' },
+  loader: {
+    '.woff2': 'file', '.avif': 'file', '.svg': 'file', '.png': 'file',
+    '.jpg': 'file', '.jpeg': 'file',
+  },
   assetNames: '[name]',
   minify: true,
   write: false,
@@ -44,6 +49,10 @@ function componentBundle(entry, loader) {
 }
 const { source: component, Component: Header } = componentBundle('hero', 'loadHeader')
 const { source: productSource, Component: Products } = componentBundle('products', 'loadProducts')
+const { source: proofSource, Component: CustomerProofGrid } = componentBundle(
+  'customer-proof-grid', 'loadCustomerProofGrid',
+)
+const { source: lastWordSource, Component: LastWord } = componentBundle('last-word', 'loadLastWord')
 // The menu is owned by the original layout. Render the same trigger labels
 // in the static HTML as the layout supplies when React takes over.
 const menuSource = layout.match(/let ej=(\[.*?\]),eS=/)?.[1]
@@ -130,10 +139,15 @@ const updated = page.includes('id="oh-widget"') ? page : replaceOnce(
 )
 
 // Render the same product catalog in the static HTML and the homepage client.
-const homepage = replaceOnce(
+const withProductMarkup = replaceOnce(
   updated,
   /(?<=<\/agency-bento>)<section\b[\s\S]*?<\/section>(?=<section[^>]*id="what-we-do")/,
   renderToString(React.createElement(Products)),
+)
+const homepage = replaceOnce(
+  withProductMarkup,
+  /<div class="customer-proof-grid-root">[\s\S]*?<\/section><\/div>(?:<section id="cta-worth-keeping">[\s\S]*?<\/section>)?/,
+  renderToString(React.createElement(CustomerProofGrid)) + renderToString(React.createElement(LastWord)),
 )
 // Advance one full service card after a reading pause. Reuse the carousel's
 // existing arrow animation, pointer pause, reduced motion and loop boundary.
@@ -166,7 +180,9 @@ const withCarousel = replaceOnce(
 const withProducts = replaceOnce(
   withCarousel,
   'let ey=(0,a.default)(()=>e.A(760145),{loadableGenerated:{modules:[58752]}})',
-  `${productSource}\nlet ey=loadProducts(()=>s,{})`,
+  `${proofSource}\nconst CustomerProofGrid=loadCustomerProofGrid(()=>s,{});
+  ${lastWordSource}\nconst LastWord=loadLastWord(()=>s,{});
+  ${productSource}\nlet ey=loadProducts(()=>s,{})`,
 )
 
 // Match the static homepage order.
@@ -178,13 +194,18 @@ const orderedContent = replaceOnce(
   [services, projects].join(','),
   [cards, '(0,t.jsx)(ey,{})', services].join(','),
 )
+// Keep the closing call to action last inside the streamed homepage, just before the footer.
+const faq = 'o.faq?.isEnabled!==!1&&(0,t.jsx)(eZ,{onNavigate:n,category:"General",sectionData:o.faq,initialData:i})'
+const withClosingSections = replaceOnce(
+  orderedContent, faq, `${faq},(0,t.jsx)(CustomerProofGrid,{}),(0,t.jsx)(LastWord,{})`,
+)
 
 // The exported page hydrates in a separate Suspense boundary. Only then can
 // local.js safely update the existing ASTGD branding below the hero.
 const mount =
   '(0,s.useEffect)(()=>{if(r){try{localStorage.setItem("probey_homepage_sections"'
 const homeContent = replaceOnce(
-  orderedContent,
+  withClosingSections,
   mount,
   mount.replace(
     'if(r)',

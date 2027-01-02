@@ -1,6 +1,12 @@
 /* Follow the product catalogue's container widths and typography. */
+:root { --ap-width: 100%; }
+@media (min-width: 640px) { :root { --ap-width: 608px; } }
+@media (min-width: 768px) { :root { --ap-width: 704px; } }
+@media (min-width: 1024px) { :root { --ap-width: 960px; } }
+@media (min-width: 1280px) { :root { --ap-width: 1216px; } }
+@media (min-width: 1376px) { :root { --ap-width: 1312px; } }
+
 .ap-section, footer {
-  --ap-width: 100%;
   --ap-ink: #0c1b38;
   --ap-body: #45556c;
   --ap-blue: #1266df;
@@ -14,11 +20,6 @@
   font-family: var(--f-text);
   letter-spacing: normal;
 }
-@media (min-width: 640px) { .ap-section, footer { --ap-width: 608px; } }
-@media (min-width: 768px) { .ap-section, footer { --ap-width: 704px; } }
-@media (min-width: 1024px) { .ap-section, footer { --ap-width: 960px; } }
-@media (min-width: 1280px) { .ap-section, footer { --ap-width: 1216px; } }
-@media (min-width: 1376px) { .ap-section, footer { --ap-width: 1312px; } }
 
 section.ap-section {
   color: var(--ap-ink);
@@ -33,6 +34,7 @@ section.ap-section {
 .ap-section > .absolute.pointer-events-none,
 .ap-section > .absolute[class~="left-1/2"] { display: none; }
 section.ap-section > .ap-section-inner,
+.customer-proof-grid-root > .customer-proof,
 footer .max-w-8xl.mx-auto {
   width: calc(100% - 32px);
   max-width: var(--ap-width) !important;
@@ -634,7 +636,12 @@ footer .max-w-8xl.mx-auto {
   border-radius: 22px;
 }
 #contact .ap-section-inner > div > .absolute { display: none; }
-#contact .ap-section-inner > div > .grid { padding: clamp(24px, 3vw, 48px); gap: 36px; }
+#contact .ap-section-inner > div > .grid {
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  padding: 0;
+  gap: clamp(32px, 4vw, 64px);
+}
+#contact .ap-section-inner > div > .grid > div { grid-column: auto; min-width: 0; }
 #contact .grid > .text-white { color: var(--ap-ink); }
 #contact .grid > .text-white :is(p, span, a) { filter: none; }
 #contact h2 { font-size: clamp(30px, 3.3vw, 48px); }
@@ -666,25 +673,143 @@ footer .max-w-8xl.mx-auto {
 #contact form .grid-cols-3 > .h-1 { background: #dce9fc; }
 #contact form .grid-cols-3 > .h-1:is(.bg-white, [class~="bg-[#f4784b]"]) { background: var(--ap-blue); }
 #contact form h3[class] { color: var(--ap-ink); margin-top: 20px; }
-#contact form button[aria-pressed] {
+/* The service picker uses the original form controls on both layouts. */
+#contact form:has(button[aria-pressed]) {
+  border: 0;
+  padding: 0;
   box-shadow: none;
-  background: white;
+}
+#contact form:has(button[aria-pressed]) h3 {
   color: var(--ap-ink);
-  border: 1px solid var(--ap-line);
-  transform: none;
+  font-size: clamp(20px, 1.55vw, 24px);
+  letter-spacing: -.04em !important;
+  margin: 18px 0 4px;
+}
+#contact form:has(button[aria-pressed]) h3 + p {
+  font-size: 13px;
+  color: var(--ap-body);
+  letter-spacing: normal !important;
+}
+#contact form .grid:has(> button[aria-pressed]) {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: auto;
+  gap: 12px;
+  margin-block: 16px 4px;
+}
+#contact form button[aria-pressed] {
+  --tint: #e0edff;
+  --inset: 15px;
+  position: relative;
+  min-width: 0;
+  padding: 10px var(--inset) 14px;
+  gap: 3px;
+  border: 1px solid #dce4ef;
+  border-radius: 12px;
+  color: var(--ap-ink);
+  background: radial-gradient(ellipse 80% 88% at 12% 0%, var(--tint), transparent), #fff;
+  box-shadow: 0 2px 3px #14346a06;
   translate: none;
-  padding: 10px 12px;
+  transition: border-color .18s, box-shadow .18s, transform .18s;
 }
-#contact form button[aria-pressed] span { color: inherit; font-size: 14px; }
-#contact form button[aria-pressed] p { color: var(--ap-body); font-size: 12px; letter-spacing: normal !important; }
-#contact form button[aria-pressed] svg { color: #94a9c4; }
-#contact form button[aria-pressed]:hover { border-color: #91bfff; }
+#contact form button[aria-pressed] span {
+  color: inherit;
+  font: 600 15px/1.25 var(--f-text);
+  letter-spacing: -.025em;
+  text-wrap: balance;
+}
+#contact form button[aria-pressed] p {
+  font: 400 12px/1.35 var(--f-text);
+  color: var(--ap-body);
+  letter-spacing: normal !important;
+}
+#contact form button[aria-pressed] svg { display: none; }
+#contact form button[aria-pressed]::before {
+  content: "";
+  width: 88px;
+  height: 52px;
+  margin: 0 0 4px -4px;
+  background: var(--art) center / contain no-repeat;
+  transition: transform .24s cubic-bezier(.2,.75,.35,1);
+}
+/* Match the artwork to the service, independent of option order. */
+#contact form button:has(.lucide-layers) { --art: url("./contact-options.svg#software"); }
+#contact form button:has(.lucide-smartphone) { --art: url("./contact-options.svg#mobile"); --tint: #eee9ff; }
+#contact form button:has(.lucide-globe) { --art: url("./contact-options.svg#saas"); --tint: #e4f4ff; }
+#contact form button:has(.lucide-monitor) { --art: url("./contact-options.svg#website"); --tint: #ddf9f3; }
+#contact form button:has(.lucide-shopping-cart) { --art: url("./contact-options.svg#store"); --tint: #fff0dc; }
+#contact form button:has(.lucide-database) { --art: url("./contact-options.svg#crm"); }
+#contact form button:has(.lucide-sparkles) { --art: url("./contact-options.svg#ai"); --tint: #efe7ff; }
+#contact form button:has(.lucide-cloud) { --art: url("./contact-options.svg#cloud"); --tint: #dff6ff; }
+#contact form button:has(.lucide-pen-tool) { --art: url("./contact-options.svg#design"); --tint: #ffebf2; }
+#contact form button:has(.lucide-layout-template) { --art: url("./contact-options.svg#wordpress"); --tint: #e4f2fb; }
+#contact form button:has(.lucide-message-square) { --art: url("./contact-options.svg#chat"); --tint: #e9eeff; }
+
+/* Three portraits from the site's existing team artwork. */
+#contact form button:has(.lucide-users) { --tint: #e7eeff; }
+#contact form button:has(.lucide-users)::before,
+#contact form button:has(.lucide-users) > div::before,
+#contact form button:has(.lucide-users) > div::after {
+  content: "";
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 2px solid white;
+  background: url("../avatars/edward.webp") center 27% / cover;
+  box-shadow: 0 2px 6px #15275426;
+}
+#contact form button:has(.lucide-users)::before { margin: 9px 0 13px; }
+#contact form button:has(.lucide-users) > div::before,
+#contact form button:has(.lucide-users) > div::after {
+  position: absolute;
+  top: 19px;
+  left: calc(var(--inset) + 24px);
+  background-image: url("../avatars/lauren.webp");
+}
+#contact form button:has(.lucide-users) > div::after {
+  left: calc(var(--inset) + 48px);
+  background-image: url("../avatars/rohan.webp");
+}
+#contact form button[aria-pressed]::after {
+  content: "";
+  position: absolute;
+  top: 13px;
+  right: 13px;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: white;
+  border: 1.5px solid #cad6e8;
+}
 #contact form button[aria-pressed="true"] {
-  border-color: var(--ap-blue);
-  color: var(--ap-link);
-  background: #eff6ff;
+  color: white;
+  border-color: #142b62;
+  background:
+    radial-gradient(circle at 14% 0%, #3261b9, transparent 68%),
+    linear-gradient(125deg, #152f6a, #0e1935);
+  box-shadow: 0 5px 12px -5px #16357755;
 }
-#contact form button[aria-pressed="true"] svg { color: var(--ap-blue); }
+#contact form button[aria-pressed="true"] p { color: #e1ebff; }
+#contact form button[aria-pressed="true"]::after {
+  border-color: white;
+  background: white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m4 8 2.5 2.5L12 5' stroke='%231d54d1' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E") center / 15px no-repeat;
+}
+#contact form button[aria-pressed]:focus-visible {
+  outline: 3px solid var(--ap-blue);
+  outline-offset: 3px;
+}
+@media (hover: hover) {
+  #contact form button[aria-pressed="false"]:hover {
+    border-color: #91b6ff;
+    box-shadow: 0 6px 18px -8px #3469b642;
+  }
+  #contact form button[aria-pressed="false"]:hover::after { border-color: var(--ap-blue); }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  #contact form button[aria-pressed]:hover { transform: translateY(-2px); }
+  #contact form button[aria-pressed]:not(:has(.lucide-users)):hover::before {
+    transform: translateY(-2px) rotate(-3deg);
+  }
+}
 #contact form .btn-skew-fill { width: 100%; font-size: 14px !important; }
 #contact form :is(input:not([type="tel"]), select, textarea),
 #contact form div:has(> input[type="tel"]) {
@@ -694,14 +819,30 @@ footer .max-w-8xl.mx-auto {
   box-shadow: none;
 }
 @media (max-width: 1023px) {
-  #contact .ap-section-inner > div { padding: clamp(14px, 4vw, 26px); }
+  #contact .ap-section-inner > div { padding: 0; }
   #contact form { margin-top: 20px; }
 }
 @media (max-width: 520px) {
   #contact .ap-section-inner > div { padding: 0; border: none; background: white; box-shadow: none; }
   #contact form { padding: 12px; }
-  #contact form button[aria-pressed] { padding: 10px 8px; }
+
+}
+
+@media (max-width: 639px) {
+  #contact form .grid:has(> button[aria-pressed]) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+}
+@media (max-width: 639px), (min-width: 1024px) and (max-width: 1279px) {
+  #contact form button[aria-pressed] { --inset: 11px; }
+  #contact form button[aria-pressed] span { font-size: 14px; }
+  #contact form button[aria-pressed] p { font-size: 11.5px; }
+}
+@media (max-width: 359px) {
+  #contact form button[aria-pressed] { --inset: 9px; }
   #contact form button[aria-pressed] span { font-size: 13px; }
+  #contact form button[aria-pressed]::after { right: 8px; top: 9px; }
 }
 
 /* Questions */
@@ -738,17 +879,53 @@ footer .max-w-8xl.mx-auto {
   text-transform: none;
 }
 
-/* Keep the animated wordmark on a dark surface. */
-footer > div.relative,
-footer > div > div[class~="z-[2]"],
-footer > div > div[class~="z-[2]"] > div.absolute { background: #0c1b38; }
-footer .max-w-8xl :is(a, button, p) { font-family: var(--f-text) !important; }
-footer .max-w-8xl :is(a, button, .text-zinc-400) { color: #c5d3e9; }
-footer .max-w-8xl :is(a, button):hover { color: white; }
+/* One continuous background behind the exported footer and its animated wordmark. */
+footer > div.relative { background: var(--ap-wash); }
+footer > div > div[class~="z-[2]"] {
+  color: var(--ap-ink);
+  padding-bottom: 240px;
+  background:
+    radial-gradient(ellipse 60% 50% at 0% 100%, #d9e4ff, transparent),
+    radial-gradient(ellipse 65% 56% at 100% 100%, #ccefff, transparent),
+    linear-gradient(#fcfdff, var(--ap-wash) 45%, #e2efff);
+  border-top: 1px solid var(--ap-line);
+}
+footer > div > div[class~="z-[2]"] > .absolute:not(.select-none) { background: transparent; }
+/* Tint the existing particles while keeping the space between them transparent. */
+footer .select-none[aria-hidden="true"] {
+  bottom: 32px;
+  background: white;
+  mix-blend-mode: multiply;
+}
+footer canvas {
+  filter: brightness(0);
+  mask-image: linear-gradient(transparent, #0002 35%, black 58%);
+}
+footer .select-none[aria-hidden="true"] > .absolute {
+  background: linear-gradient(110deg, #3486ec, #214fbd 45%, #1376de 68%, #139fdb) !important;
+  mix-blend-mode: screen;
+}
+footer .max-w-8xl img.invert { filter: none; }
+footer .max-w-8xl .border-t { border-color: #ccddf1; }
+footer .max-w-8xl :is(a, button, p) {
+  font-family: var(--f-text) !important;
+  color: var(--ap-body);
+}
+footer .max-w-8xl :is(a, button) { color: #304565; }
+footer .max-w-8xl :is(a, button):is(:hover, :focus-visible) { color: var(--ap-link); }
 footer .max-w-8xl p.uppercase {
-  color: #8cc4ff;
+  color: var(--ap-link);
   font-size: 12px;
   letter-spacing: .12em;
+}
+/* Leave room for the growing wordmark above the fixed contact bar. */
+@media (min-width: 1024px) {
+  footer > div > div[class~="z-[2]"] { padding-bottom: clamp(248px, 12.5vw + 120px, 408px); }
+  footer .select-none[aria-hidden="true"] { bottom: 92px; }
+}
+@media (max-width: 767px) {
+  footer .max-w-8xl { padding-bottom: 24px; }
+  footer .select-none[aria-hidden="true"] { bottom: 64px; }
 }
 @media (max-width: 639px) {
   .ap-section .ap-eyebrow { font-size: 11px !important; letter-spacing: .09em !important; }
